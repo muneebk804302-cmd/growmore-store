@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Grow More Store</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0; background: #f7f7f7;
+    direction: ltr;
+  }
+  header {
+    background: #4CAF50;
+    color: white;
+    padding: 15px 10px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+  }
+  nav {
+    margin: 10px 0;
+    text-align: center;
+  }
+  nav button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    cursor: pointer;
+  }
+  .container {
+    max-width: 960px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+  }
+  .products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+  .product {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    width: 280px;
+    box-sizing: border-box;
+    background: #fff;
+    text-align: center;
+  }
+  .product img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 10px;
+  }
+  .product h3 {
+    margin: 5px 0;
+  }
+  .product p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0 10px;
+  }
+  .buy-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grow More Store</h1>
+  <nav>
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ur')">اردو</button>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="products" id="products">
+    <!-- Products will load here -->
+  </div>
+</div>
+
+<footer>
+  <p>Delivery Available | © 2025 Grow More</p>
+</footer>
+
+<script>
+  const products = [
+    {
+      id: 1,
+      name_en: "Men's Casual Shirt",
+      name_ur: "مردوں کی کیجول شرٹ",
+      desc_en: "Comfortable cotton shirt",
+      desc_ur: "آرام دہ کاٹن شرٹ",
+      img: "https://i.imgur.com/Z7whLdV.png"
+    },
+    {
+      id: 2,
+      name_en: "Running Shoes",
+      name_ur: "رننگ جوتے",
+      desc_en: "Lightweight and durable",
+      desc_ur: "ہلکے پھلکے اور پائیدار",
+      img: "https://i.imgur.com/3fXh0Pe.png"
+    },
+    {
+      id: 3,
+      name_en: "Home Wall Decor",
+      name_ur: "دیوار کی سجاوٹ",
+      desc_en: "Beautiful art for your walls",
+      desc_ur: "آپ کی دیواروں کے لیے خوبصورت آرٹ",
+      img: "https://i.imgur.com/kd5Oq1E.png"
+    }
+  ];
+
+  let currentLang = 'en';
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+    products.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'product';
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p['name_' + lang]}"/>
+        <h3>${p['name_' + lang]}</h3>
+        <p>${p['desc_' + lang]}</p>
+        <button class="buy-btn" onclick="alert('${lang==='en' ? 'Thank you for your order!' : 'آپ کے آرڈر کا شکریہ!'}')">${lang === 'en' ? 'Buy Now' : 'اب خریدیں'}</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  setLanguage(currentLang);
+</script>
+
+</body>
+</html>
